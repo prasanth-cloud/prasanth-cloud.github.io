@@ -1,0 +1,40 @@
+#menu{padding-block:50px 68px;background:#f8f0db;border-block:1px solid #e8d9b9}
+.mast{width:min(540px,100%);aspect-ratio:3;margin:auto;display:grid;place-items:center;background:url(diner.jpg) center/contain no-repeat;mix-blend-mode:multiply}
+.mast h2{font-size:min(7.8vw,3.15rem);margin:0}
+.switch{display:inline-flex;gap:3px;padding:5px;background:var(--cream);border:1px solid #dfcfad;border-radius:50px;margin-top:18px}
+.switch button{font-weight:700;padding:10px 27px;border-radius:40px;transition:background .2s}
+.switch button:hover{background:#ffeeb3}
+.switch [aria-pressed=true]{background:var(--gold);box-shadow:0 2px 3px #45270015}
+.hours{margin:15px 0 36px;text-align:center;color:#68472a}
+#menu section{max-width:1020px;margin:auto;text-align:left}
+details{border-top:1px solid #cebc98}
+details:last-child{border-bottom:1px solid #cebc98}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font:700 clamp(1.4rem,2.4vw,2rem)/1.2 Fraunces;letter-spacing:-.025em;padding:22px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';flex:none;display:grid;place-items:center;background:var(--cream);width:36px;height:36px;border-radius:100%;font:500 24px 'DM Sans'}
+details[open] summary:after{content:'−';background:var(--gold)}
+summary:hover:after{background:var(--gold)}
+details p{margin:-10px 0 20px;color:#68472a}
+#menu dl{display:grid;grid-template-columns:1fr 1fr;gap:0 7%;margin:0 0 20px}
+#menu dl div{padding:17px 0;border-top:1px dashed #cebc98}
+dt{font:700 1.32rem/1.25 Fraunces;letter-spacing:-.015em}
+dd{margin:6px 0 0;color:#5b4837;font-weight:400}
+aside{margin:32px auto 20px;color:#60472e}
+.order{width:fit-content;margin:auto}.order:hover{background:var(--ink);color:var(--cream)}
+@media(max-width:660px){
+#menu{padding-block:32px 44px}
+.mast h2{font-size:7.9vw}
+.switch{display:flex;padding:4px;gap:0}
+.switch button{flex:auto;padding:11px 3px;font-size:.9rem}
+.hours{margin-bottom:24px;font-size:.95rem}
+#menu dl{display:block;margin-bottom:8px}dl div{padding:14px 0}dt{font-size:1.18rem}
+summary{padding:16px 0}
+}
+.hours{margin-bottom:5px}
+.pricing{text-align:center;font-size:.925rem;color:#644d35;margin:0 0 28px}
+.pricing a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+dt{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+dt span:first-child{min-width:0;overflow-wrap:anywhere}
+.price{font:700 1.05rem 'DM Sans',sans-serif;color:#73441b;font-variant-numeric:tabular-nums;white-space:nowrap}
+dd:empty{margin:0}
+@media(max-width:660px){.price{font-size:1rem}.pricing{font-size:.875rem}}

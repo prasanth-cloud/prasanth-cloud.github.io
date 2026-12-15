@@ -1,0 +1,35 @@
+name: Decode binary assets
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  decode:
+    if: "!contains(github.event.head_commit.message, '[skip decode]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode .b64 files to their original binary paths
+        run: |
+          shopt -s nullglob
+          for f in *.b64; do
+            base64 -d "$f" > "${f%.b64}"
+            rm -f "$f"
+          done
+          touch .nojekyll
+          ls -la
+      - name: Commit decoded files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git commit -m "Decode binary site assets [skip decode]"
+          git push origin HEAD:main
